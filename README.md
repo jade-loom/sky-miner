@@ -41,9 +41,9 @@ Use a Java 21 JDK. The Gradle wrapper downloads the build dependencies on the fi
 ./gradlew runServer
 ```
 
-In Windows PowerShell, use `.\gradlew.bat` with the same task names. The installable mod is `build/libs/sky-miner-1.0.3.jar`. The development server uses its own run directory and prompts for the Minecraft server EULA on first start.
+In Windows PowerShell, use `.\gradlew.bat` with the same task names. The installable mod is `build/libs/sky-miner-1.0.4.jar`. The development server uses its own run directory and prompts for the Minecraft server EULA on first start.
 
-All three Sky Miner pickaxes use Minecraft's diamond pickaxe silhouette. The enhanced diamond and Bedrock heads are ice blue and charcoal. The enhanced netherite pickaxe uses vanilla netherite's dark metal and handle colors.
+The enhanced diamond and Bedrock pickaxes use ice-blue and charcoal recolors of Minecraft's diamond pickaxe. The enhanced netherite pickaxe has a custom 16×16 sprite.
 
 ## Release verification
 
