@@ -2,6 +2,8 @@
 
 Sky Miner adds a Survival progression from End City treasure to mining bedrock, the sky above the Overworld, and the void below it.
 
+[CurseForge project and downloads](https://www.curseforge.com/minecraft/mc-mods/sky-miner)
+
 ## Install
 
 | Requirement | Version |
