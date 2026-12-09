@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "skyminer:item/bedrock_enhanced_netherite_pickaxe"
+  }
+}

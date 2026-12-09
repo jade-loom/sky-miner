@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "skyminer:sky_block",
+    "skyminer:void_block"
+  ]
+}

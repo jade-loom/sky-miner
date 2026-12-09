@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "skyminer:block/void_block"
+    }
+  }
+}

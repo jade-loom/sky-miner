@@ -1,0 +1,18 @@
+{
+  "item.skyminer.bedrock_upgrade_smithing_template": "Bedrock Upgrade Smithing Template",
+  "item.skyminer.bedrock_enhanced_diamond_pickaxe": "Bedrock-Enhanced Diamond Pickaxe",
+  "item.skyminer.bedrock_enhanced_netherite_pickaxe": "Bedrock-Enhanced Netherite Pickaxe",
+  "item.skyminer.bedrock_pickaxe": "Bedrock Pickaxe",
+  "block.skyminer.sky_block": "Sky Block",
+  "block.skyminer.void_block": "Void Block",
+  "tooltip.skyminer.bedrock": "Mines bedrock in 2,000 ticks (100 seconds).",
+  "tooltip.skyminer.boundaries": "Mine sky above or void below the Overworld.",
+  "tooltip.skyminer.magnet": "Sky and void rewards go directly into your inventory.",
+  "status.skyminer.inventory_full": "Inventory full. Make room to collect this block.",
+  "status.skyminer.depleted": "This boundary location has already been harvested.",
+  "hud.skyminer.sky": "Sky Block · Hold %s",
+  "hud.skyminer.void": "Void Block · Hold %s",
+  "hud.skyminer.bedrock_progress": "Mining Bedrock · %s%%",
+  "hud.skyminer.sky_progress": "Mining Sky · %s%%",
+  "hud.skyminer.void_progress": "Mining Void · %s%%"
+}

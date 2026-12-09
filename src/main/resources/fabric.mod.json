@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "skyminer",
+  "version": "${version}",
+  "name": "Sky Miner",
+  "description": "Survival progression from End City smithing to mining bedrock, sky, and void.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.skyminer.SkyMiner"],
+    "client": ["dev.skyminer.client.SkyMinerClient"]
+  },
+  "mixins": [
+    "skyminer.mixins.json",
+    {"config": "skyminer.client.mixins.json", "environment": "client"}
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": ">=0.116.7"
+  }
+}
