@@ -137,7 +137,7 @@ public final class ClientMining {
             }
             case MINING -> {
                 if (packet.target().equals(held)) {
-                    progress = packet.ticks();
+                    progress = packet.progress();
                     available = true;
                 }
             }

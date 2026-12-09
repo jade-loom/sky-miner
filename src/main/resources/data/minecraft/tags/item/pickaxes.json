@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "skyminer:bedrock_enhanced_diamond_pickaxe",
+    "skyminer:bedrock_enhanced_netherite_pickaxe",
+    "skyminer:bedrock_pickaxe"
+  ]
+}

@@ -30,12 +30,12 @@ public final class MiningPackets {
         AVAILABLE, DEPLETED, MINING, CLEARED
     }
 
-    public record Progress(MiningTarget target, Status status, int ticks) implements CustomPayload {
+    public record Progress(MiningTarget target, Status status, int progress) implements CustomPayload {
         public static final Id<Progress> ID = new Id<>(SkyMiner.id("mining_progress"));
         public static final PacketCodec<RegistryByteBuf, Progress> CODEC = PacketCodec.of((packet, buf) -> {
             writeTarget(buf, packet.target);
             buf.writeEnumConstant(packet.status);
-            buf.writeVarInt(packet.ticks);
+            buf.writeVarInt(packet.progress);
         }, buf -> new Progress(readTarget(buf), buf.readEnumConstant(Status.class), buf.readVarInt()));
 
         @Override

@@ -17,11 +17,13 @@ Install Fabric for Minecraft 1.21.1. Put the Sky Miner release JAR and the match
 
 1. Search End City treasure chests for the Bedrock Upgrade Smithing Template. Each eligible chest has an independent 10% chance to contain one.
 2. Use a smithing table with the template in the first slot, a diamond or netherite pickaxe in the second, and obsidian in the third. The pickaxe keeps its name, enchantments, and existing damage.
-3. Use the resulting **Bedrock-Enhanced Diamond Pickaxe** or **Bedrock-Enhanced Netherite Pickaxe** to collect three vanilla Bedrock blocks. Hold Attack on the same block for **2,000 server ticks**, or 100 seconds at 20 TPS. Mining speed effects leave that duration fixed. Releasing Attack, switching tools or targets, or losing reach or sight clears your progress.
-4. Craft the **Bedrock Pickaxe** with three Bedrock across the top row and sticks in the two remaining center slots. It can mine bedrock using the same 2,000-tick rule and mines ordinary blocks like a netherite pickaxe.
+3. Use the resulting **Bedrock-Enhanced Diamond Pickaxe** or **Bedrock-Enhanced Netherite Pickaxe** to collect three vanilla Bedrock blocks. Without Efficiency, hold Attack on the same block for **2,000 server ticks**, or 100 seconds at 20 TPS. Releasing Attack, switching tools or targets, or losing reach or sight clears your progress.
+4. Craft the **Bedrock Pickaxe** with three Bedrock across the top row and sticks in the two remaining center slots. It mines bedrock using the same timing and mines ordinary blocks like a netherite pickaxe.
 5. To collect Sky Blocks, stand within mining reach of the Overworld's upper build boundary and look upward. To collect Void Blocks, aim down through an opening in the lower build boundary from the edge of a nearby platform. Hold Attack on the highlighted coordinate for **40 server ticks** with the Bedrock Pickaxe.
 
 The Bedrock Pickaxe's built-in magnet puts Sky and Void Blocks directly into your inventory. A full inventory leaves the coordinate available. Each upper or lower boundary coordinate can be harvested once per world. Placing or breaking a collected block leaves that record intact.
+
+All three pickaxes accept vanilla pickaxe enchantments. On bedrock, Efficiency adds its vanilla **level² + 1** bonus to the pickaxe's normal mining speed. The base duration scales by the ratio of normal speed to boosted speed. Efficiency V brings bedrock mining to **471 ticks** with enhanced diamond and **515 ticks** with enhanced netherite or bedrock.
 
 ## Placed blocks
 
@@ -39,12 +41,12 @@ Use a Java 21 JDK. The Gradle wrapper downloads the build dependencies on the fi
 ./gradlew runServer
 ```
 
-In Windows PowerShell, use `.\gradlew.bat` with the same task names. The installable mod is `build/libs/sky-miner-1.0.2.jar`. The development server uses its own run directory and prompts for the Minecraft server EULA on first start.
+In Windows PowerShell, use `.\gradlew.bat` with the same task names. The installable mod is `build/libs/sky-miner-1.0.3.jar`. The development server uses its own run directory and prompts for the Minecraft server EULA on first start.
 
 All three Sky Miner pickaxes use Minecraft's diamond pickaxe silhouette. The enhanced diamond and Bedrock heads are ice blue and charcoal. The enhanced netherite pickaxe uses vanilla netherite's dark metal and handle colors.
 
 ## Release verification
 
-The installable JAR loaded in the Minecraft 1.21.1 client and on a Fabric dedicated GameTest server. The server checks passed for both smithing upgrades, the Bedrock Pickaxe recipe, the 2,000- and 40-tick completion rules, progress cancellation, inventory-full retry, partial and empty inventory slots, competing miners, and reopening persisted boundary data. A seeded run produced 1,011 templates across 10,000 End City loot rolls, alongside vanilla chest loot.
+The installable JAR loaded in the Minecraft 1.21.1 client and on a Fabric dedicated GameTest server. Server checks cover smithing, crafting, pickaxe enchantment eligibility, unenchanted bedrock mining and Efficiency I and V, 40-tick boundary harvesting, progress cancellation, inventory-full retry, competing miners, and reopening persisted boundary data. A seeded run produced 1,011 templates across 10,000 End City loot rolls, alongside vanilla chest loot.
 
 The client displayed individual blocks and adjacent panels in clear daylight, with the Sky panel aligned to the outdoor background and the nearby stone masking its face. Sunset, night, rain, cloud settings, other dimensions, external renderers, and a live session with two networked clients were outside this visual and multiplayer check.

@@ -5,6 +5,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.item.ItemStack;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.MinecraftServer;
@@ -119,26 +120,45 @@ public final class ServerMining {
         }
 
         ItemStack tool = player.getMainHandStack();
-        BlockState block = aimed.kind() == MiningTarget.Kind.BEDROCK ? world.getBlockState(aimed.pos()) : null;
+        MiningTarget.Kind kind = aimed.kind();
+        BlockState block = kind == MiningTarget.Kind.BEDROCK ? world.getBlockState(aimed.pos()) : null;
+        int duration = miningDuration(player, kind, tool);
         Attempt attempt = state.attempt;
         if (attempt != null && (attempt.world != world || attempt.tool != tool
-                || attempt.slot != player.getInventory().selectedSlot || attempt.block != block)) {
+                || attempt.slot != player.getInventory().selectedSlot || attempt.block != block
+                || attempt.duration != duration)) {
             clearProgress(player, state);
             return;
         }
         if (attempt == null) {
-            attempt = new Attempt(world, tool, player.getInventory().selectedSlot, block);
+            attempt = new Attempt(world, tool, player.getInventory().selectedSlot, block, duration);
             state.attempt = attempt;
         }
 
         attempt.ticks++;
-        if (attempt.ticks >= aimed.kind().duration) {
+        if (attempt.ticks >= attempt.duration) {
             complete(player, world, aimed, tool);
             clearProgress(player, state);
             state.finished = true;
         } else if (attempt.ticks == 1 || attempt.ticks % 4 == 0) {
-            send(player, aimed, MiningPackets.Status.MINING, attempt.ticks);
+            // The HUD measures bedrock progress on the unenchanted 2,000-tick scale.
+            int progress = Math.max(1, attempt.ticks * kind.duration / attempt.duration);
+            send(player, aimed, MiningPackets.Status.MINING, progress);
         }
+    }
+
+    private static int miningDuration(ServerPlayerEntity player, MiningTarget.Kind kind, ItemStack tool) {
+        if (kind != MiningTarget.Kind.BEDROCK) {
+            return kind.duration;
+        }
+        double bonus = player.getAttributeValue(EntityAttributes.PLAYER_MINING_EFFICIENCY);
+        if (bonus == 0) {
+            return kind.duration;
+        }
+        // Vanilla adds mining efficiency to speeds above 1. Bedrock has no
+        // vanilla tool speed, so use the pickaxe's normal speed on stone.
+        double baseSpeed = tool.getMiningSpeedMultiplier(Blocks.STONE.getDefaultState());
+        return baseSpeed > 1 ? (int) Math.ceil(kind.duration * baseSpeed / (baseSpeed + bonus)) : kind.duration;
     }
 
     private static boolean available(ServerWorld world, MiningTarget target) {
@@ -191,8 +211,8 @@ public final class ServerMining {
         }
     }
 
-    private static void send(ServerPlayerEntity player, MiningTarget target, MiningPackets.Status status, int ticks) {
-        ServerPlayNetworking.send(player, new MiningPackets.Progress(target, status, ticks));
+    private static void send(ServerPlayerEntity player, MiningTarget target, MiningPackets.Status status, int progress) {
+        ServerPlayNetworking.send(player, new MiningPackets.Progress(target, status, progress));
     }
 
     private static final class InputState {
@@ -208,13 +228,15 @@ public final class ServerMining {
         private final ItemStack tool;
         private final int slot;
         private final BlockState block;
+        private final int duration;
         private int ticks;
 
-        private Attempt(ServerWorld world, ItemStack tool, int slot, BlockState block) {
+        private Attempt(ServerWorld world, ItemStack tool, int slot, BlockState block, int duration) {
             this.world = world;
             this.tool = tool;
             this.slot = slot;
             this.block = block;
+            this.duration = duration;
         }
     }
 }

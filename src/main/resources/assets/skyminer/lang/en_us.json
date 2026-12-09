@@ -5,7 +5,7 @@
   "item.skyminer.bedrock_pickaxe": "Bedrock Pickaxe",
   "block.skyminer.sky_block": "Sky Block",
   "block.skyminer.void_block": "Void Block",
-  "tooltip.skyminer.bedrock": "Mines bedrock in 2,000 ticks (100 seconds).",
+  "tooltip.skyminer.bedrock": "Mines bedrock in 2,000 ticks. Efficiency speeds it up.",
   "tooltip.skyminer.boundaries": "Mine sky above or void below the Overworld.",
   "tooltip.skyminer.magnet": "Sky and void rewards go directly into your inventory.",
   "status.skyminer.inventory_full": "Inventory full. Make room to collect this block.",
