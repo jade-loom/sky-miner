@@ -3,7 +3,7 @@
     {
       "type": "minecraft:paletted_permutations",
       "textures": ["minecraft:item/diamond_pickaxe"],
-      "palette_key": "skyminer:palette/diamond_pickaxe_head",
+      "palette_key": "skyminer:palette/diamond_pickaxe",
       "permutations": {
         "skyminer_enhanced_diamond": "skyminer:palette/enhanced_diamond_pickaxe",
         "skyminer_enhanced_netherite": "skyminer:palette/enhanced_netherite_pickaxe",
