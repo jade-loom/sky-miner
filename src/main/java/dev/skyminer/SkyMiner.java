@@ -14,6 +14,11 @@ import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockWithEntity;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.FoodComponent;
+import net.minecraft.component.type.LoreComponent;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroups;
 import net.minecraft.item.BlockItem;
@@ -46,6 +51,15 @@ public final class SkyMiner implements ModInitializer {
             new MiningPickaxe(ToolMaterials.NETHERITE, true, false));
     public static final Item BEDROCK_PICKAXE = registerItem("bedrock_pickaxe",
             new MiningPickaxe(ToolMaterials.NETHERITE, true, true));
+    public static final Item SKY_CANDY = registerItem("sky_candy",
+            new Item(new Item.Settings()
+                    .food(new FoodComponent.Builder()
+                            .nutrition(4)
+                            .saturationModifier(0.3F)
+                            .statusEffect(new StatusEffectInstance(StatusEffects.HUNGER, 5 * 20), 1.0F)
+                            .build())
+                    .component(DataComponentTypes.LORE,
+                            new LoreComponent(List.of(Text.translatable("tooltip.skyminer.sky_candy"))))));
 
     public static final Block SKY_BLOCK = registerBlock("sky_block");
     public static final Block VOID_BLOCK = registerBlock("void_block");
@@ -73,6 +87,7 @@ public final class SkyMiner implements ModInitializer {
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> entries.add(TEMPLATE));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FOOD_AND_DRINK).register(entries -> entries.add(SKY_CANDY));
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {
             entries.add(ENHANCED_DIAMOND);
             entries.add(ENHANCED_NETHERITE);

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "skyminer:sky_block" },
+    { "item": "minecraft:sugar" }
+  ],
+  "result": {
+    "id": "skyminer:sky_candy",
+    "count": 4
+  }
+}

@@ -25,6 +25,8 @@ Install Fabric for Minecraft 1.21.1. Put the Sky Miner release JAR and the match
 
 The Bedrock Pickaxe's built-in magnet puts Sky and Void Blocks directly into your inventory. A full inventory leaves the coordinate available. Each upper or lower boundary coordinate can be harvested once per world. Placing or breaking a collected block leaves that record intact.
 
+Craft one Sky Block with one sugar to make four **Sky Candies**. Each candy restores two hunger icons and gives you Hunger I for five seconds. Collecting a Sky Block unlocks the recipe.
+
 All three pickaxes accept vanilla pickaxe enchantments. On bedrock, Efficiency adds its vanilla **level² + 1** bonus to the pickaxe's normal mining speed. The base duration scales by the ratio of normal speed to boosted speed. Efficiency V brings bedrock mining to **471 ticks** with enhanced diamond and **515 ticks** with enhanced netherite or bedrock.
 
 ## Placed blocks
@@ -43,7 +45,7 @@ Use a Java 21 JDK. The Gradle wrapper downloads the build dependencies on the fi
 ./gradlew runServer
 ```
 
-In Windows PowerShell, use `.\gradlew.bat` with the same task names. The installable mod is `build/libs/sky-miner-1.0.4.jar`. The development server uses its own run directory and prompts for the Minecraft server EULA on first start.
+In Windows PowerShell, use `.\gradlew.bat` with the same task names. The installable mod is `build/libs/sky-miner-1.0.6.jar`. The development server uses its own run directory and prompts for the Minecraft server EULA on first start.
 
 The enhanced diamond and Bedrock pickaxes use ice-blue and charcoal recolors of Minecraft's diamond pickaxe. The enhanced netherite pickaxe has a custom 16×16 sprite.
 

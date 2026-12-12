@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sky_block": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": "skyminer:sky_block" }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": ["skyminer:sky_candy"]
+  }
+}
